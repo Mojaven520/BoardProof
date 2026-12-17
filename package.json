@@ -1,0 +1,9 @@
+{
+  "name": "boardproof",
+  "version": "0.1.0",
+  "private": true,
+  "description": "嘉立创 EDA 指示灯板生成和增量改版核验",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test", "demo": "node src/cli.mjs demo" }
+}
