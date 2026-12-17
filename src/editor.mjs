@@ -26,10 +26,17 @@ export async function editor(eda, { action, rows, screenshots }) {
     need(await ec.waitForDocumentReady(tab, 12000) && await ec.activateDocument(tab), '文档未就绪');
     return tab;
   }
-  async function image(tab, box, name) {
+  async function image(tab, name) {
     if (!screenshots) return;
+    if (name==='schematic') {
+      const file=await eda.sch_ManufactureData.getPngFile('schematic.png',{width:1800});
+      need(file?.size && file.name.toLowerCase().endsWith('.png') &&
+        await eda.sys_FileSystem.saveFileToFileSystem(screenshots+'/schematic.png',file),
+        '单页原理图 PNG 导出失败');
+      return;
+    }
     await wait(300);
-    need(await ec.zoomToRegion(...box,tab), '缩放失败');
+    need(await ec.zoomToRegion(-60,960,635,-35,tab), '缩放失败');
     await wait(650);
     const blob = await ec.getCurrentRenderedAreaImage(tab);
     need(blob?.size && await eda.sys_FileSystem.saveFileToFileSystem(
@@ -42,8 +49,12 @@ export async function editor(eda, { action, rows, screenshots }) {
       return [c.props.Designator, c.props['Supplier Part'],map[1].net,map[2].net];
     }).sort((a,b) => a[0].localeCompare(b[0]));
   }
+  async function settle() {
+    const state=await eda.sch_Document.waitForAllDocsConsistent();
+    need(state?.ok,'等待原理图数据同步超时');
+  }
   async function schematic() {
-    await eda.sch_Document.waitForAllDocsConsistent();
+    await settle();
     const drc = await eda.sch_Drc.check(true,false,true);
     need(Array.isArray(drc), '原理图 DRC 未返回明细');
     return { errors: drc.map(d => [d.type,d.rule]), pins: pins(await eda.sch_Netlist.getNetlist()) };
@@ -69,17 +80,17 @@ export async function editor(eda, { action, rows, screenshots }) {
   const schTab = await focus(board.schematic.page[0].uuid);
   if (action === 'read') {
     const sch = await schematic();
-    await image(schTab,[260,990,770,290],'schematic');
+    await image(schTab,'schematic');
     const tab = await focus(board.pcb.uuid);
     const pcb = await layout();
-    await image(tab,[-60,960,635,-35],'pcb');
+    await image(tab,'pcb');
     return {sch,pcb};
   }
   if (action === 'reverse') {
     const d = (await S.getAll()).find(c => c.getState_Designator() === 'D2');
     need(d && d.getState_SupplierId() === 'C2286', '缺少测试器件 D2');
     need(await S.modify(d.getState_PrimitiveId(),{rotation:270}), '反接测试失败');
-    await eda.sch_Document.waitForAllDocsConsistent();
+    await settle();
     need(await eda.sch_Document.save(), '测试副本保存失败');
     return await schematic();
   }
@@ -95,9 +106,20 @@ export async function editor(eda, { action, rows, screenshots }) {
       '查不到带封装的器件 ' + code + '，请检查系统库连接');
     const c = need(await S.create(d,x,y,undefined,0,mirror,true,true),'无法放置 '+ref);
     const id = c.getState_PrimitiveId();
-    // Set orientation explicitly, then read actual pin coordinates before wiring.
-    need(await S.modify(id,{designator:ref,rotation:ref.startsWith('D') ? 90 : 0}), '无法设置 '+ref);
-    await eda.sch_Document.waitForAllDocsConsistent();
+    // Creation may return before the editor can resolve the new ID.
+    await settle();
+    let placed;
+    for (let i=0; i<20; i++) {
+      placed=(await S.getAll()).find(p=>p.getState_PrimitiveId()===id);
+      if(placed) break;
+      await wait(150);
+    }
+    need(placed,ref+' 未在原理图中出现');
+    const rotation=ref.startsWith('D') ? 90 : 0;
+    if (placed.getState_Designator()!==ref || placed.getState_Rotation()!==rotation) {
+      need(await S.modify(placed,{designator:ref,rotation}), '无法设置 '+ref);
+      await settle();
+    }
     const actual = await S.getAllPinsByPrimitiveId(id);
     for (const p of actual) {
       const first = p.getState_PinNumber() === '1';
