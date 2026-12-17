@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import { bridge, newBoard } from './eda.mjs';
 import { auditBoard, auditPins, compare, requirements } from './audit.mjs';
 import { prepare } from './prepare.mjs';
+import { review } from './review.mjs';
 
 const help = `BoardProof · 5 V 指示灯板
 node src/cli.mjs demo   [--r2 1000|5100]
@@ -111,6 +112,11 @@ async function main() {
         console.log('反接副本 · 原理图 DRC '+fault.errors.length+' 项');
         for(const i of issues) console.log('D2.'+i.pin+' 预期 '+i.expected+'，实际 '+i.actual);
       }
+    }
+    if (mode==='demo') {
+      const html=review(out,{...report,success:true});
+      fs.writeFileSync(join(out,'compare.html'),html,{flag:'wx'});
+      console.log('本地对比页 '+join(out,'compare.html'));
     }
     save(true);
     console.log('实测报告 '+join(out,'report.json'));

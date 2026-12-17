@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>BoardProof · 改版前后对比</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:#172c38;font:16px/1.65 "Microsoft YaHei",system-ui,sans-serif}
+main{width:min(1160px,94%);margin:0 auto;padding:32px 0 24px}h1,h2,p{margin:0}header,footer,.bar,.buttons{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+header{border-top:3px solid #184c46;padding:20px 0 22px}h1{font-size:clamp(24px,3.2vw,34px);letter-spacing:-.5px}header p,.hint,footer{color:#586b79;font-size:14px}
+.flag{background:#def2e9;color:#13594c;padding:5px 13px;font-size:14px;font-weight:700;border-radius:5px}
+.grid{display:grid;grid-template-columns:1.8fr 1fr;gap:20px;align-items:start}
+article,aside{background:#fff;border:1px solid #dce3e7;border-radius:12px;overflow:hidden}
+.bar{padding:13px 17px}.buttons{gap:3px;background:#edf1f3;border-radius:7px;padding:4px}
+input{position:absolute;opacity:0;width:1px;height:1px}label{cursor:pointer;font-size:14px;padding:6px 15px;border-radius:5px;color:#405567;font-weight:600}input:focus-visible+label{outline:3px solid #d37c12}
+input:checked+label{color:#fff;background:#165a50}
+figure{margin:0}img{display:block;width:100%;height:auto}.view-s{overflow:auto}.view-s img{min-width:740px}figcaption{font-size:14px;padding:13px 18px;color:#405567}
+.image-a,.view-s,.caption-a{display:none}
+article:has(#a:checked) .image-b,article:has(#a:checked) .caption-b,article:has(#s:checked) .view-p{display:none}
+article:has(#a:checked) .image-a,article:has(#a:checked) .caption-a,article:has(#s:checked) .view-s{display:block}
+section{padding:20px 22px}section+section{border-top:1px solid #e2e8ec}h2{font-size:19px;margin-bottom:9px}
+ul{list-style:none;padding:0;margin:0 0 8px}li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:15px;border-bottom:1px solid #ecf0f1}
+li strong{color:#156053}b{font-weight:650}.issue{background:#fdf9f0}
+table{width:100%;font-size:14px;border-collapse:collapse;margin:10px 0 12px;text-align:left}td,th{border-bottom:1px solid #dbdedb;padding:7px 4px;white-space:nowrap}th{font-size:13px;color:#526575}.bad{color:#a5381d}.good{color:#155c45}p.desc{font-size:15px}
+footer{border-top:1px solid #cbd6dc;padding:16px 0;margin-top:24px;font-size:13px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}main{padding-top:16px}label{padding:6px 10px}.bar{padding:10px}.buttons{gap:0}section{padding:18px}}
+@media print{body{background:white}.grid{display:block}.buttons,.bar{display:none}.image-a,.image-b{display:block!important;width:49%;float:left}aside,figcaption{clear:both}article,aside{border:none}.caption-a,.caption-b{display:none!important}aside{display:grid;grid-template-columns:1fr 1fr}header{padding:8px 0}footer{margin-top:10px}}
+</style></head>
+<body><main>
+<header><div><h1>BoardProof · 5 V 指示灯板</h1><p>在原板上加一路指示灯，保留板框、电源接口和第一路走线。</p></div><span class="flag">两版均已在 EDA 重新打开并检查</span></header>
+<div class="grid">
+<article aria-label="切换版本和工程视图">
+<div class="bar">
+<div class="buttons" role="group" aria-label="选择版本"><input type="radio" name="rev" id="a"><label for="a">A · 单灯</label><input type="radio" name="rev" id="b" checked><label for="b">B · 双灯</label></div>
+<div class="buttons" role="group" aria-label="选择视图"><input type="radio" name="view" id="p" checked><label for="p">PCB</label><input type="radio" name="view" id="s"><label for="s">原理图</label></div></div>
+<figure><div class="view-p"><img class="image-a" alt="A 版 PCB，J1 供电，R1 与 D1 串联" src="{{pcbA}}"><img class="image-b" alt="B 版 PCB，原布局下方新增 R2 和 D2" src="{{pcbB}}"></div>
+<div class="view-s"><img class="image-a" alt="单灯电路原理图" src="{{schA}}"><img class="image-b" alt="双灯并联支路原理图，每路独立限流" src="{{schB}}"></div>
+<figcaption><span class="caption-a">A 版由 J1 供电，R1 为 1 kΩ，串联一颗红色 LED。切换到 B 版查看新增支路。</span><span class="caption-b">B 版新增 R2 和 D2。两路共用电源并分别限流。R1 为 1 kΩ，R2 为 {{r2}} kΩ。</span></figcaption></figure>
+</article>
+<aside><section><h2>哪些地方保持不变？</h2>
+<ul><li>板框轮廓和锁定状态<strong>保留</strong></li><li>原器件位置和角度<strong>{{parts}} / {{parts}} 保留</strong></li><li>顶层原走线路径<strong>{{kept}} / {{total}} 保留</strong></li><li>两版 PCB 违规和未连线<strong>均为 0</strong></li></ul>
+<p class="hint">新增接点可能把一段线拆成两段。顶层共 {{before}} → {{after}} 段，按同一网络、同一线宽的实际路径比较。</p>
+</section>
+<section class="issue"><h2>为什么还要查灯的方向？</h2>
+<p class="desc">在临时副本中把 D2 转动 180°。对照原理图设计规则检查（DRC）和引脚实际连接情况。</p>
+<table><thead><tr><th>测试记录</th><th>阳极 A</th><th>阴极 K</th><th>DRC</th></tr></thead>
+<tbody><tr class="bad"><td>反接副本</td><td>{{badA}}</td><td>{{badK}}</td><td>{{badDrc}} 项</td></tr>
+<tr class="good"><td>交付版</td><td>{{goodA}}</td><td>{{goodK}}</td><td>{{goodDrc}} 项</td></tr></tbody></table>
+<p class="desc">在这块板上，阳极应接 R2 输出端 LED_B，阴极接地。反接只发生在测试副本中。</p></section></aside>
+</div>
+<footer><span>嘉立创 EDA 专业版 {{version}}　·　{{date}}　·　EDA 导出视图</span><span>仅完成软件检查，尚未打样或通电验证。</span></footer>
+</main></body></html>
