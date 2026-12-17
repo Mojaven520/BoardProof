@@ -96,6 +96,20 @@ export async function editor(eda, { action, rows, screenshots }) {
   }
   const adding = action === 'extend';
   need(adding || action === 'draw','未知编辑请求');
+  if (!adding) {
+    // In 4.1.128, document readiness can precede the default sheet insertion.
+    // An earlier create() can return an ID that disappears as the frame loads.
+    let initialized=false;
+    for (let i=0;i<80;i++) {
+      if ((await S.getAll()).some(c=>c.getState_ComponentType()==='sheet')) {
+        initialized=true;
+        break;
+      }
+      await wait(150);
+    }
+    need(initialized, '默认图框未加载，已停止放置器件');
+    await settle();
+  }
   const existing = (await S.getAll()).filter(x=>x.getState_Designator());
   need(existing.length === (adding ? 3 : 0),'起始原理图不符合样板条件');
 
