@@ -1,0 +1,978 @@
+{
+  "note": "BP-004 使用 BP-003 的公开 CH340 小板。四次改动均在实验副本中人为设置。保留变动引脚、示例目标所需端点、两版摘要和全板检查计数。没有实物真值。",
+  "cases": [
+    {
+      "schema": "boardproof.intent/1",
+      "name": "ch340-3v3-mini.eprj3",
+      "editor": "4.1.128.eafc08c8",
+      "revisions": [
+        "9f09975c4ab3a2238e1955317eb3265a2dd38729a0553f793e5d0192218cd506",
+        "12b61e25dd04962189780798a5f41687876fd75b7136ba6b77ee13b9e51272f9"
+      ],
+      "intent": {
+        "request": "把串口的 TXD 改叫 BP_TX，原来的接法别动。",
+        "mode": "rename",
+        "names": [
+          [
+            "TXD",
+            "BP_TX"
+          ]
+        ]
+      },
+      "format": [
+        [
+          {
+            "error": 0,
+            "warning": 1
+          },
+          {
+            "error": 4,
+            "warning": 20
+          }
+        ],
+        [
+          {
+            "error": 0,
+            "warning": 1
+          },
+          {
+            "error": 4,
+            "warning": 20
+          }
+        ]
+      ],
+      "facts": {
+        "sameBoard": true,
+        "samePCB": true,
+        "rows": [
+          {
+            "pin": [
+              "H1",
+              "4"
+            ],
+            "old": "TXD",
+            "now": "BP_TX",
+            "pcb": "TXD",
+            "pad": "TXD"
+          },
+          {
+            "pin": [
+              "H1",
+              "5"
+            ],
+            "old": "RXD",
+            "now": "RXD",
+            "pcb": "RXD",
+            "pad": "RXD"
+          },
+          {
+            "pin": [
+              "H1",
+              "6"
+            ],
+            "old": "DTR",
+            "now": "RTS",
+            "pcb": "DTR",
+            "pad": "DTR"
+          },
+          {
+            "pin": [
+              "H1",
+              "7"
+            ],
+            "old": "RTS",
+            "now": "DTR",
+            "pcb": "RTS",
+            "pad": "RTS"
+          },
+          {
+            "pin": [
+              "U1",
+              "13"
+            ],
+            "old": "DTR",
+            "now": "DTR",
+            "pcb": "DTR",
+            "pad": "DTR"
+          },
+          {
+            "pin": [
+              "U1",
+              "14"
+            ],
+            "old": "RTS",
+            "now": "RTS",
+            "pcb": "RTS",
+            "pad": "RTS"
+          },
+          {
+            "pin": [
+              "U1",
+              "2"
+            ],
+            "old": "TXD",
+            "now": "BP_TX",
+            "pcb": "TXD",
+            "pad": "TXD"
+          },
+          {
+            "pin": [
+              "U1",
+              "3"
+            ],
+            "old": "RXD",
+            "now": "RXD",
+            "pcb": "RXD",
+            "pad": "RXD"
+          }
+        ],
+        "changed": [
+          {
+            "pin": [
+              "H1",
+              "4"
+            ],
+            "old": "TXD",
+            "now": "BP_TX",
+            "pcb": "TXD",
+            "pad": "TXD"
+          },
+          {
+            "pin": [
+              "H1",
+              "6"
+            ],
+            "old": "DTR",
+            "now": "RTS",
+            "pcb": "DTR",
+            "pad": "DTR"
+          },
+          {
+            "pin": [
+              "H1",
+              "7"
+            ],
+            "old": "RTS",
+            "now": "DTR",
+            "pcb": "RTS",
+            "pad": "RTS"
+          },
+          {
+            "pin": [
+              "U1",
+              "2"
+            ],
+            "old": "TXD",
+            "now": "BP_TX",
+            "pcb": "TXD",
+            "pad": "TXD"
+          }
+        ],
+        "renames": [
+          [
+            "TXD",
+            "BP_TX"
+          ]
+        ],
+        "peers": [
+          {
+            "pin": [
+              "U1",
+              "13"
+            ],
+            "net": "DTR",
+            "before": [
+              "H1",
+              "6"
+            ],
+            "after": [
+              "H1",
+              "7"
+            ]
+          },
+          {
+            "pin": [
+              "U1",
+              "14"
+            ],
+            "net": "RTS",
+            "before": [
+              "H1",
+              "7"
+            ],
+            "after": [
+              "H1",
+              "6"
+            ]
+          }
+        ],
+        "powerNames": [],
+        "reused": [],
+        "splitOrMerge": true,
+        "uncertain": false,
+        "priorIssues": [],
+        "gaps": [],
+        "open": 9,
+        "oldOpen": 9,
+        "notices": 1,
+        "syncNotice": true
+      },
+      "label": "改名时多换两脚",
+      "id": "extra"
+    },
+    {
+      "schema": "boardproof.intent/1",
+      "name": "ch340-3v3-mini.eprj3",
+      "editor": "4.1.128.eafc08c8",
+      "revisions": [
+        "9f09975c4ab3a2238e1955317eb3265a2dd38729a0553f793e5d0192218cd506",
+        "54864e459dd9912bac372592c51c7b64b40a79792b93b9918cfbbbc82b222fef"
+      ],
+      "intent": {
+        "request": "只整理信号网名，排针顺序和所有接线都保持原样。",
+        "mode": "rename"
+      },
+      "format": [
+        [
+          {
+            "error": 0,
+            "warning": 1
+          },
+          {
+            "error": 4,
+            "warning": 20
+          }
+        ],
+        [
+          {
+            "error": 0,
+            "warning": 1
+          },
+          {
+            "error": 4,
+            "warning": 20
+          }
+        ]
+      ],
+      "facts": {
+        "sameBoard": true,
+        "samePCB": true,
+        "rows": [
+          {
+            "pin": [
+              "H1",
+              "4"
+            ],
+            "old": "TXD",
+            "now": "RXD",
+            "pcb": "TXD",
+            "pad": "TXD"
+          },
+          {
+            "pin": [
+              "H1",
+              "5"
+            ],
+            "old": "RXD",
+            "now": "TXD",
+            "pcb": "RXD",
+            "pad": "RXD"
+          },
+          {
+            "pin": [
+              "H1",
+              "6"
+            ],
+            "old": "DTR",
+            "now": "DTR",
+            "pcb": "DTR",
+            "pad": "DTR"
+          },
+          {
+            "pin": [
+              "H1",
+              "7"
+            ],
+            "old": "RTS",
+            "now": "RTS",
+            "pcb": "RTS",
+            "pad": "RTS"
+          },
+          {
+            "pin": [
+              "U1",
+              "13"
+            ],
+            "old": "DTR",
+            "now": "DTR",
+            "pcb": "DTR",
+            "pad": "DTR"
+          },
+          {
+            "pin": [
+              "U1",
+              "14"
+            ],
+            "old": "RTS",
+            "now": "RTS",
+            "pcb": "RTS",
+            "pad": "RTS"
+          },
+          {
+            "pin": [
+              "U1",
+              "2"
+            ],
+            "old": "TXD",
+            "now": "TXD",
+            "pcb": "TXD",
+            "pad": "TXD"
+          },
+          {
+            "pin": [
+              "U1",
+              "3"
+            ],
+            "old": "RXD",
+            "now": "RXD",
+            "pcb": "RXD",
+            "pad": "RXD"
+          }
+        ],
+        "changed": [
+          {
+            "pin": [
+              "H1",
+              "4"
+            ],
+            "old": "TXD",
+            "now": "RXD",
+            "pcb": "TXD",
+            "pad": "TXD"
+          },
+          {
+            "pin": [
+              "H1",
+              "5"
+            ],
+            "old": "RXD",
+            "now": "TXD",
+            "pcb": "RXD",
+            "pad": "RXD"
+          }
+        ],
+        "renames": [],
+        "peers": [
+          {
+            "pin": [
+              "U1",
+              "2"
+            ],
+            "net": "TXD",
+            "before": [
+              "H1",
+              "4"
+            ],
+            "after": [
+              "H1",
+              "5"
+            ]
+          },
+          {
+            "pin": [
+              "U1",
+              "3"
+            ],
+            "net": "RXD",
+            "before": [
+              "H1",
+              "5"
+            ],
+            "after": [
+              "H1",
+              "4"
+            ]
+          }
+        ],
+        "powerNames": [],
+        "reused": [],
+        "splitOrMerge": true,
+        "uncertain": false,
+        "priorIssues": [],
+        "gaps": [],
+        "open": 9,
+        "oldOpen": 9,
+        "notices": 1,
+        "syncNotice": true
+      },
+      "label": "对调 4、5 脚",
+      "id": "swap"
+    },
+    {
+      "schema": "boardproof.intent/1",
+      "name": "ch340-3v3-mini.eprj3",
+      "editor": "4.1.128.eafc08c8",
+      "revisions": [
+        "9f09975c4ab3a2238e1955317eb3265a2dd38729a0553f793e5d0192218cd506",
+        "db3a879e8cb0c0ec9e6075bd358e1bd0e8eaafbbd9c6305e847b4baa2a937ee7"
+      ],
+      "intent": {
+        "request": "把串口的 TXD 改叫 BP_TX，原来的接法别动。",
+        "mode": "rename",
+        "names": [
+          [
+            "TXD",
+            "BP_TX"
+          ]
+        ]
+      },
+      "format": [
+        [
+          {
+            "error": 0,
+            "warning": 1
+          },
+          {
+            "error": 4,
+            "warning": 20
+          }
+        ],
+        [
+          {
+            "error": 0,
+            "warning": 1
+          },
+          {
+            "error": 4,
+            "warning": 20
+          }
+        ]
+      ],
+      "facts": {
+        "sameBoard": true,
+        "samePCB": true,
+        "rows": [
+          {
+            "pin": [
+              "H1",
+              "4"
+            ],
+            "old": "TXD",
+            "now": "BP_TX",
+            "pcb": "TXD",
+            "pad": "TXD"
+          },
+          {
+            "pin": [
+              "H1",
+              "5"
+            ],
+            "old": "RXD",
+            "now": "RXD",
+            "pcb": "RXD",
+            "pad": "RXD"
+          },
+          {
+            "pin": [
+              "H1",
+              "6"
+            ],
+            "old": "DTR",
+            "now": "DTR",
+            "pcb": "DTR",
+            "pad": "DTR"
+          },
+          {
+            "pin": [
+              "H1",
+              "7"
+            ],
+            "old": "RTS",
+            "now": "RTS",
+            "pcb": "RTS",
+            "pad": "RTS"
+          },
+          {
+            "pin": [
+              "U1",
+              "13"
+            ],
+            "old": "DTR",
+            "now": "DTR",
+            "pcb": "DTR",
+            "pad": "DTR"
+          },
+          {
+            "pin": [
+              "U1",
+              "14"
+            ],
+            "old": "RTS",
+            "now": "RTS",
+            "pcb": "RTS",
+            "pad": "RTS"
+          },
+          {
+            "pin": [
+              "U1",
+              "2"
+            ],
+            "old": "TXD",
+            "now": "BP_TX",
+            "pcb": "TXD",
+            "pad": "TXD"
+          },
+          {
+            "pin": [
+              "U1",
+              "3"
+            ],
+            "old": "RXD",
+            "now": "RXD",
+            "pcb": "RXD",
+            "pad": "RXD"
+          }
+        ],
+        "changed": [
+          {
+            "pin": [
+              "H1",
+              "4"
+            ],
+            "old": "TXD",
+            "now": "BP_TX",
+            "pcb": "TXD",
+            "pad": "TXD"
+          },
+          {
+            "pin": [
+              "U1",
+              "2"
+            ],
+            "old": "TXD",
+            "now": "BP_TX",
+            "pcb": "TXD",
+            "pad": "TXD"
+          }
+        ],
+        "renames": [
+          [
+            "TXD",
+            "BP_TX"
+          ]
+        ],
+        "peers": [],
+        "powerNames": [],
+        "reused": [],
+        "splitOrMerge": false,
+        "uncertain": false,
+        "priorIssues": [],
+        "gaps": [],
+        "open": 9,
+        "oldOpen": 9,
+        "notices": 1,
+        "syncNotice": true
+      },
+      "label": "只改 TXD 网名",
+      "id": "rename"
+    },
+    {
+      "schema": "boardproof.intent/1",
+      "name": "ch340-3v3-mini.eprj3",
+      "editor": "4.1.128.eafc08c8",
+      "revisions": [
+        "9f09975c4ab3a2238e1955317eb3265a2dd38729a0553f793e5d0192218cd506",
+        "2129d30692ae95c590709986127de3c8377ee96d81e6be1433a19828b8282631"
+      ],
+      "intent": {
+        "request": "只整理信号网名，排针顺序和所有接线都保持原样。",
+        "mode": "rename"
+      },
+      "format": [
+        [
+          {
+            "error": 0,
+            "warning": 1
+          },
+          {
+            "error": 4,
+            "warning": 20
+          }
+        ],
+        [
+          {
+            "error": 0,
+            "warning": 1
+          },
+          {
+            "error": 4,
+            "warning": 20
+          }
+        ]
+      ],
+      "facts": {
+        "sameBoard": true,
+        "samePCB": true,
+        "rows": [
+          {
+            "pin": [
+              "C1",
+              "1"
+            ],
+            "old": "5V",
+            "now": "3V3",
+            "pcb": "5V",
+            "pad": "5V"
+          },
+          {
+            "pin": [
+              "C2",
+              "1"
+            ],
+            "old": "3V3",
+            "now": "5V",
+            "pcb": "3V3",
+            "pad": "3V3"
+          },
+          {
+            "pin": [
+              "C3",
+              "1"
+            ],
+            "old": "3V3",
+            "now": "5V",
+            "pcb": "3V3",
+            "pad": "3V3"
+          },
+          {
+            "pin": [
+              "C4",
+              "1"
+            ],
+            "old": "3V3",
+            "now": "5V",
+            "pcb": "3V3",
+            "pad": "3V3"
+          },
+          {
+            "pin": [
+              "H1",
+              "1"
+            ],
+            "old": "5V",
+            "now": "3V3",
+            "pcb": "5V",
+            "pad": "5V"
+          },
+          {
+            "pin": [
+              "H1",
+              "2"
+            ],
+            "old": "3V3",
+            "now": "5V",
+            "pcb": "3V3",
+            "pad": "3V3"
+          },
+          {
+            "pin": [
+              "H1",
+              "4"
+            ],
+            "old": "TXD",
+            "now": "TXD",
+            "pcb": "TXD",
+            "pad": "TXD"
+          },
+          {
+            "pin": [
+              "H1",
+              "5"
+            ],
+            "old": "RXD",
+            "now": "RXD",
+            "pcb": "RXD",
+            "pad": "RXD"
+          },
+          {
+            "pin": [
+              "H1",
+              "6"
+            ],
+            "old": "DTR",
+            "now": "DTR",
+            "pcb": "DTR",
+            "pad": "DTR"
+          },
+          {
+            "pin": [
+              "H1",
+              "7"
+            ],
+            "old": "RTS",
+            "now": "RTS",
+            "pcb": "RTS",
+            "pad": "RTS"
+          },
+          {
+            "pin": [
+              "J1",
+              "A4B9"
+            ],
+            "old": "5V",
+            "now": "3V3",
+            "pcb": "5V",
+            "pad": "5V"
+          },
+          {
+            "pin": [
+              "J1",
+              "B4A9"
+            ],
+            "old": "5V",
+            "now": "3V3",
+            "pcb": "5V",
+            "pad": "5V"
+          },
+          {
+            "pin": [
+              "U1",
+              "13"
+            ],
+            "old": "DTR",
+            "now": "DTR",
+            "pcb": "DTR",
+            "pad": "DTR"
+          },
+          {
+            "pin": [
+              "U1",
+              "14"
+            ],
+            "old": "RTS",
+            "now": "RTS",
+            "pcb": "RTS",
+            "pad": "RTS"
+          },
+          {
+            "pin": [
+              "U1",
+              "16"
+            ],
+            "old": "3V3",
+            "now": "5V",
+            "pcb": "3V3",
+            "pad": "3V3"
+          },
+          {
+            "pin": [
+              "U1",
+              "2"
+            ],
+            "old": "TXD",
+            "now": "TXD",
+            "pcb": "TXD",
+            "pad": "TXD"
+          },
+          {
+            "pin": [
+              "U1",
+              "3"
+            ],
+            "old": "RXD",
+            "now": "RXD",
+            "pcb": "RXD",
+            "pad": "RXD"
+          },
+          {
+            "pin": [
+              "U1",
+              "4"
+            ],
+            "old": "3V3",
+            "now": "5V",
+            "pcb": "3V3",
+            "pad": "3V3"
+          },
+          {
+            "pin": [
+              "U2",
+              "2"
+            ],
+            "old": "3V3",
+            "now": "5V",
+            "pcb": "3V3",
+            "pad": "3V3"
+          },
+          {
+            "pin": [
+              "U2",
+              "3"
+            ],
+            "old": "5V",
+            "now": "3V3",
+            "pcb": "5V",
+            "pad": "5V"
+          }
+        ],
+        "changed": [
+          {
+            "pin": [
+              "C1",
+              "1"
+            ],
+            "old": "5V",
+            "now": "3V3",
+            "pcb": "5V",
+            "pad": "5V"
+          },
+          {
+            "pin": [
+              "C2",
+              "1"
+            ],
+            "old": "3V3",
+            "now": "5V",
+            "pcb": "3V3",
+            "pad": "3V3"
+          },
+          {
+            "pin": [
+              "C3",
+              "1"
+            ],
+            "old": "3V3",
+            "now": "5V",
+            "pcb": "3V3",
+            "pad": "3V3"
+          },
+          {
+            "pin": [
+              "C4",
+              "1"
+            ],
+            "old": "3V3",
+            "now": "5V",
+            "pcb": "3V3",
+            "pad": "3V3"
+          },
+          {
+            "pin": [
+              "H1",
+              "1"
+            ],
+            "old": "5V",
+            "now": "3V3",
+            "pcb": "5V",
+            "pad": "5V"
+          },
+          {
+            "pin": [
+              "H1",
+              "2"
+            ],
+            "old": "3V3",
+            "now": "5V",
+            "pcb": "3V3",
+            "pad": "3V3"
+          },
+          {
+            "pin": [
+              "J1",
+              "A4B9"
+            ],
+            "old": "5V",
+            "now": "3V3",
+            "pcb": "5V",
+            "pad": "5V"
+          },
+          {
+            "pin": [
+              "J1",
+              "B4A9"
+            ],
+            "old": "5V",
+            "now": "3V3",
+            "pcb": "5V",
+            "pad": "5V"
+          },
+          {
+            "pin": [
+              "U1",
+              "16"
+            ],
+            "old": "3V3",
+            "now": "5V",
+            "pcb": "3V3",
+            "pad": "3V3"
+          },
+          {
+            "pin": [
+              "U1",
+              "4"
+            ],
+            "old": "3V3",
+            "now": "5V",
+            "pcb": "3V3",
+            "pad": "3V3"
+          },
+          {
+            "pin": [
+              "U2",
+              "2"
+            ],
+            "old": "3V3",
+            "now": "5V",
+            "pcb": "3V3",
+            "pad": "3V3"
+          },
+          {
+            "pin": [
+              "U2",
+              "3"
+            ],
+            "old": "5V",
+            "now": "3V3",
+            "pcb": "5V",
+            "pad": "5V"
+          }
+        ],
+        "renames": [
+          [
+            "5V",
+            "3V3"
+          ],
+          [
+            "3V3",
+            "5V"
+          ]
+        ],
+        "peers": [],
+        "powerNames": [
+          "5V",
+          "3V3"
+        ],
+        "reused": [
+          [
+            "5V",
+            "3V3"
+          ],
+          [
+            "3V3",
+            "5V"
+          ]
+        ],
+        "splitOrMerge": false,
+        "uncertain": false,
+        "priorIssues": [],
+        "gaps": [],
+        "open": 9,
+        "oldOpen": 9,
+        "notices": 1,
+        "syncNotice": true
+      },
+      "label": "互换电源标签",
+      "id": "power"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>BoardProof · 同步前复核</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#112f34;--muted:#50686d;--line:#d6e1de;--accent:#086b61;--paper:#fff;--warn:#994325}
+body{margin:0;background:#f2f6f4;color:var(--ink);font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1110px,93%);margin:0 auto;padding:24px 0 42px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3vw,34px);line-height:1.35;letter-spacing:-.03em;margin:10px 0 6px}
+h2{font-size:19px;line-height:1.5}p{color:#345258}small,.small,footer,summary{font-size:13px;color:var(--muted)}
+a{color:var(--accent);font-weight:650;text-underline-offset:4px;text-decoration:none}
+a:hover{text-decoration:underline}button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #df9726;outline-offset:3px}
+header,.brand,.controls,.head,nav,.foot,.choices,.twins{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.head,.controls,.foot{justify-content:space-between}
+header{margin-bottom:20px}.brand{font:700 23px/1.1 "Segoe UI",sans-serif;letter-spacing:-.7px;gap:9px}
+.brand svg{width:34px}.brand span{letter-spacing:.04em;font:600 14px/1.5 "Microsoft YaHei",sans-serif;color:#537076;border-left:1px solid #b7ccc6;padding-left:11px;margin-left:4px}
+.intro{margin:4px 0 18px}.intro h1{margin-top:0}.intro p{font-size:15px}
+nav{gap:7px;margin-bottom:16px}
+button,input,select{font:inherit;border:1px solid var(--line);border-radius:9px;min-width:0;max-width:100%;padding:8px 13px;background:white;color:var(--ink)}
+button{cursor:pointer;font-size:14px;font-weight:600}button:hover,select:hover{border-color:var(--accent)}
+button[aria-pressed=true],button.dark{color:white;background:#103b3b;border-color:#103b3b}
+.grid{display:grid;grid-template-columns: minmax(0,1.8fr) minmax(315px,1fr);gap:16px;align-items:start}
+.panel,details{min-width:0;background:white;border:1px solid var(--line);border-radius:17px}
+.panel{padding:21px 23px}.decision{border-top:4px solid var(--tone);box-shadow:0 10px 24px #143c3309}
+.decision[data-state=conflict]{--tone:#b33728;--wash:#fff1e9}
+.decision[data-state=matched]{--tone:#067261;--wash:#e7f6f0}
+.decision[data-state=ask],.decision[data-state=review]{--tone:#8a500a;--wash:#fff5da}
+.decision h1{font-size:clamp(22px,2.4vw,30px)}
+.tag{font-size:13px;font-weight:700;color:var(--tone);background:var(--wash);padding:3px 10px;border-radius:6px;letter-spacing:.03em}
+#reason{font-size:16px}#why{font-size:14px;color:var(--muted);margin:10px 0 0}
+#question{font-weight:700;margin:10px 0}
+#next{padding:12px 15px;background:var(--wash);margin:14px 0 0;color:var(--ink);border-radius:11px}
+#next b{color:var(--tone);margin-right:8px}
+#caution{color:#824013;font-size:13px;margin-top:12px}
+#sketch{background:#0b3035;background-image:radial-gradient(#22464c 1px,transparent 1px);background-size:16px 16px;border-radius:12px;color:#edfffb;margin:16px 0 8px;padding:13px 15px 10px}
+#sketch small{color:#b4d7d0;font-size:12px}#sketch b{font-size:14px}#sketch .head{margin-bottom:6px}
+#sketch svg{display:block;width:100%;max-height:165px}
+#sketch .pair{display:flex;gap:7px;color:#b4d7d0;align-items:center;margin:10px 0;flex-wrap:wrap}
+.pair strong{color:#fff;font-size:17px}
+blockquote{margin:10px 0 12px;padding:12px 14px;border-left:3px solid #25897c;background:#edf6f3;font-weight:600;font-size:16px}
+.choices{gap:5px;margin:9px 0 12px}.choices button{padding:7px 10px;flex:1;white-space:nowrap}
+label,.label{font-weight:650;font-size:14px}.twins{gap:5px;margin:7px 0}
+.twins select,.twins input{flex:1;width:90px;font-size:14px;padding:7px 8px}#editor{margin-top:10px}
+#commit{width:100%;margin:12px 0 2px}
+#invalid{font-size:13px;color:#a52a1c}#current{font-size:14px;margin-top:7px}
+#extra li{font-size:13px}
+#extra{margin:8px 0;padding-left:18px;color:#77471a}
+.sep{border-top:1px solid var(--line);padding-top:13px;margin-top:13px}
+.linkbutton{border:none;background:transparent;color:var(--accent);padding:2px 0;font-size:13px}
+details{margin-top:13px;padding:12px 19px;border-radius:12px}summary{cursor:pointer;font-size:14px;color:#29474a;font-weight:650}details p{font-size:14px;color:var(--muted);margin:8px 0}
+table{width:100%;font-size:14px;text-align:left;border-collapse:collapse;margin:8px 0 6px;font-variant-numeric:tabular-nums;table-layout:fixed}
+th,td{border-bottom:1px solid #e1ebe8;padding:8px 6px}td{font:15px/1.55 Consolas,monospace}.mark{background:#fff1df;color:#8f341f;font-weight:700}
+.foot{margin-top:15px;gap:10px}.foot div{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+footer{margin-top:15px;border-top:1px solid var(--line);padding-top:12px}code{font:13px/1.5 Consolas,monospace}
+[hidden]{display:none!important}
+@media(max-width:890px){.grid{grid-template-columns:1fr}.panel{padding:16px}.choices button{flex:0 1 auto}#sketch svg{max-height:190px}}
+@media(max-width:580px){
+ main{padding-top:16px;width:94%}header{margin-bottom:15px;gap:8px}.brand{font-size:20px}.brand svg{width:30px}
+ .intro p{font-size:14px}nav{display:grid;grid-template-columns:1fr 1fr;gap:6px}nav button{padding:8px 3px}
+ .head{gap:5px}.decision h1{font-size:21px}#reason,blockquote{font-size:15px}.panel{padding:13px}#sketch{padding:10px 7px}
+ #sketch small{font-size:11px}#sketch b{font-size:13px}.grid{gap:12px}details{padding:11px 9px}
+ .choices button{flex:1;padding:7px 5px}th,td{font-size:12px;padding:7px 3px}.small{font-size:12px}
+}
+</style></head>
+<body><main>
+<header>
+<div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#0c393a"/><path d="M9 9v10l8 8 10-10V9M9 13h8l4-4" fill="none" stroke="#8fdfc5" stroke-width="2.5"/><g fill="#fff"><circle cx="9" cy="9" r="3"/><circle cx="27" cy="9" r="3"/><circle cx="17" cy="27" r="3"/></g></svg>BoardProof<span>同步前复核</span></div>
+<span id="meta" class="small"></span>
+</header>
+<section class="intro" id="intro" hidden><h1>只让 AI 改名，接线变了吗？</h1>
+<p>四个原理图副本，都触发了同一条图板同步提示。换一句要求，看看同一处改动该不该保留。</p></section>
+<nav id="tabs" aria-label="切换实验副本" hidden></nav>
+<div class="grid">
+<section class="panel decision" id="verdict" aria-live="polite">
+<div class="head"><span class="tag" id="status"></span><span class="small" id="scope"></span></div>
+<h1 id="title"></h1><p id="reason"></p>
+<div id="sketch" hidden></div>
+<p id="why"></p><p id="question"></p><div id="next"></div>
+<p id="caution"></p>
+</section>
+<aside class="panel">
+<div class="head"><h2 id="task">本次要求</h2><button class="linkbutton" id="reset">恢复原要求</button></div>
+<blockquote id="request"></blockquote>
+<p id="current"></p>
+<div class="sep">
+<div class="label" id="label">手动调整核对范围</div>
+<div class="choices" id="modes" role="group" aria-labelledby="label">
+<button data-mode="rename">只改名</button><button data-mode="swap">指定换脚</button><button data-mode="ask">没说清</button>
+</div>
+<div id="editor"></div>
+<p id="invalid" role="alert"></p>
+<button class="dark" id="commit">按此要求重新核对</button>
+</div>
+<p class="small sep" id="hint"></p>
+</aside>
+</div>
+<details open><summary id="count"></summary><div id="table"></div>
+<p>表里是嘉立创读到的网络名。未读到、没有网名和已有连接分开显示。接线示意只依据网表，不代表铜线实测导通。</p></details>
+<details><summary>看检查边界和两个版本的指纹</summary>
+<ul id="extra"></ul><div id="fingerprints"></div>
+</details>
+<div class="foot">
+<div id="links"></div>
+<div><button id="goal">导出要求给 AI ↓</button><button id="save">保存核对记录 ↓</button></div>
+</div>
+<footer>本地只读 · 只检查本次约定涉及的接线范围。未验证实物、制造工艺或整板功能。更改范围只更新本页，原始报告保留不变。</footer>
+</main>
+<script type="application/json" id="payload">/*DATA*/</script>
+<script>/*APP*/</script>
+</body></html>

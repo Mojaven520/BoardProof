@@ -1,0 +1,79 @@
+{
+  "sample": "CH340 3.3 V Mini · 人为设置的实验副本，非盲测",
+  "host": "OpenAI Codex",
+  "model": "GPT-6",
+  "modelVersionSource": "本次宿主标识，不含独立快照编号",
+  "node": "v24.21.0",
+  "editor": "4.1.128.eafc08c8",
+  "skill": ".agents/skills/boardproof/SKILL.md",
+  "skillSHA256": "a3fc849c73fd5eb5b1a49e7e9ddfc78526f2cfbde4a5507278ec64b86024da16",
+  "start": "2026-12-20T00:15:11.1857987+08:00",
+  "end": "2026-12-20T00:16:20.3853957+08:00",
+  "command": "node src/checkup/sync.mjs --before out/bp3/raw/mini/ch340-3v3-mini.eprj3 --after out/bp4/extra-source/ch340-3v3-mini.eprj3 --intent out/bp4/showcase/intent.json --out out/bp4/showcase/real",
+  "exit": 2,
+  "intentSHA256": "6821e359f5e27b0c04a82b6cf1fb37fd5a4b8ed337a8682e30ba6ed7bf5692b8",
+  "reviewSHA256": "d1944ba3befcb39a3506eec97ae6937159e4039f1cc09556637bbb1a51738808",
+  "originalReviewSHA256": "d1944ba3befcb39a3506eec97ae6937159e4039f1cc09556637bbb1a51738808",
+  "revisions": [
+    "9f09975c4ab3a2238e1955317eb3265a2dd38729a0553f793e5d0192218cd506",
+    "12b61e25dd04962189780798a5f41687876fd75b7136ba6b77ee13b9e51272f9"
+  ],
+  "drc": {
+    "before": {
+      "state": "passed",
+      "count": 0,
+      "failed": 0,
+      "unrouted": 0,
+      "rules": []
+    },
+    "after": {
+      "state": "failed",
+      "count": 1,
+      "failed": 0,
+      "unrouted": 0,
+      "rules": [
+        [
+          "Import Changes",
+          "Netlist Error"
+        ]
+      ]
+    }
+  },
+  "result": {
+    "status": "conflict",
+    "title": "只允许改名，接线却变了",
+    "reason": "已按要求把 TXD 改成 BP_TX，但还有额外改动。U1.13 原来连 H1.6，新版改连 H1.7。",
+    "next": "暂不按新版同步。保留原 PCB，在原理图副本里撤回越界的接线改动，再比较一次。",
+    "question": "",
+    "completed": [
+      [
+        "TXD",
+        "BP_TX"
+      ]
+    ],
+    "unexpected": [
+      {
+        "pin": [
+          "H1",
+          "6"
+        ],
+        "old": "DTR",
+        "now": "RTS",
+        "pcb": "DTR",
+        "pad": "DTR"
+      },
+      {
+        "pin": [
+          "H1",
+          "7"
+        ],
+        "old": "RTS",
+        "now": "DTR",
+        "pcb": "RTS",
+        "pad": "RTS"
+      }
+    ],
+    "warnings": [],
+    "maySync": false
+  }
+}

@@ -7,7 +7,6 @@ import { editor } from './editor.mjs';
 const run = promisify(execFile);
 const portable = p => resolve(p).replaceAll('\\','/');
 const same = (a,b) => fs.realpathSync.native(a) === fs.realpathSync.native(b);
-const body = 'return await (' + editor.toString() + ')(eda, __CLI__.args)';
 const sleep = ms => new Promise(done => setTimeout(done,ms));
 export const schFile = 'sch/Schematic1/P1.esch2';
 export const pcbFile = 'pcb/PCB1.epcb2';
@@ -58,11 +57,12 @@ export function bridge(executable) {
     if (reply.ok!==true) throw Error(args[0]+' / '+(reply.error?.message||'EDA 执行失败'));
     return reply.value;
   }
-  async function session(project,action,rows,screenshots) {
+  async function session(project,action,rows,screenshots,driver=editor) {
     const opened=await cli('open','--headless','true','--path',portable(project));
     if (!opened.headless || !opened.sessionId || !same(opened.path,project)) throw Error('意外的工程会话');
     const id=opened.sessionId;
     try {
+      const body = 'return await (' + driver.toString() + ')(eda, __CLI__.args)';
       const options={action,rows,screenshots:screenshots ? portable(screenshots) : null};
       return await cli('invoke','--session',id,'--code',body,'--args',JSON.stringify(options),'--timeout','90000');
     } finally {

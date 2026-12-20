@@ -1,0 +1,209 @@
+{
+  "note": "同一份公开 CH340 小板的三个独立副本，在嘉立创中读取。后两个变体仅人为改动原理图网络标签，PCB 文件相同。只保留四个引脚的读数和摘要。",
+  "editor": "4.1.128.eafc08c8",
+  "format": {
+    "sch": {
+      "error": 0,
+      "warning": 1,
+      "info": 1,
+      "byCode": {
+        "COMPANION_MISSING": 1,
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    "pcb": {
+      "error": 4,
+      "warning": 20,
+      "info": 1,
+      "byCode": {
+        "SCHEMA_REQUIRED": 4,
+        "REF_DANGLING": 20,
+        "REF_UNVERIFIABLE": 1
+      }
+    }
+  },
+  "versions": [
+    {
+      "channel": "original",
+      "sourceSHA256": "9f09975c4ab3a2238e1955317eb3265a2dd38729a0553f793e5d0192218cd506",
+      "drc": {
+        "state": "passed",
+        "count": 0,
+        "failed": 0,
+        "unrouted": 0,
+        "rules": []
+      },
+      "terminals": [
+        {
+          "ref": "U1",
+          "id": "2",
+          "sch": "TXD",
+          "pcb": "TXD",
+          "pad": "TXD"
+        },
+        {
+          "ref": "U1",
+          "id": "3",
+          "sch": "RXD",
+          "pcb": "RXD",
+          "pad": "RXD"
+        },
+        {
+          "ref": "H1",
+          "id": "4",
+          "sch": "TXD",
+          "pcb": "TXD",
+          "pad": "TXD"
+        },
+        {
+          "ref": "H1",
+          "id": "5",
+          "sch": "RXD",
+          "pcb": "RXD",
+          "pad": "RXD"
+        }
+      ],
+      "peers": [],
+      "renamed": 0,
+      "open": 9,
+      "changes": 0,
+      "fix": null,
+      "state": "review"
+    },
+    {
+      "channel": "rename",
+      "sourceSHA256": "db3a879e8cb0c0ec9e6075bd358e1bd0e8eaafbbd9c6305e847b4baa2a937ee7",
+      "drc": {
+        "state": "failed",
+        "count": 1,
+        "failed": 0,
+        "unrouted": 0,
+        "rules": [
+          [
+            "Import Changes",
+            "Netlist Error"
+          ]
+        ]
+      },
+      "terminals": [
+        {
+          "ref": "U1",
+          "id": "2",
+          "sch": "BP_TX",
+          "pcb": "TXD",
+          "pad": "TXD"
+        },
+        {
+          "ref": "U1",
+          "id": "3",
+          "sch": "RXD",
+          "pcb": "RXD",
+          "pad": "RXD"
+        },
+        {
+          "ref": "H1",
+          "id": "4",
+          "sch": "BP_TX",
+          "pcb": "TXD",
+          "pad": "TXD"
+        },
+        {
+          "ref": "H1",
+          "id": "5",
+          "sch": "RXD",
+          "pcb": "RXD",
+          "pad": "RXD"
+        }
+      ],
+      "peers": [],
+      "renamed": 1,
+      "open": 9,
+      "changes": 0,
+      "fix": null,
+      "state": "review"
+    },
+    {
+      "channel": "swap",
+      "sourceSHA256": "54864e459dd9912bac372592c51c7b64b40a79792b93b9918cfbbbc82b222fef",
+      "drc": {
+        "state": "failed",
+        "count": 1,
+        "failed": 0,
+        "unrouted": 0,
+        "rules": [
+          [
+            "Import Changes",
+            "Netlist Error"
+          ]
+        ]
+      },
+      "terminals": [
+        {
+          "ref": "U1",
+          "id": "2",
+          "sch": "TXD",
+          "pcb": "TXD",
+          "pad": "TXD"
+        },
+        {
+          "ref": "U1",
+          "id": "3",
+          "sch": "RXD",
+          "pcb": "RXD",
+          "pad": "RXD"
+        },
+        {
+          "ref": "H1",
+          "id": "4",
+          "sch": "RXD",
+          "pcb": "TXD",
+          "pad": "TXD"
+        },
+        {
+          "ref": "H1",
+          "id": "5",
+          "sch": "TXD",
+          "pcb": "RXD",
+          "pad": "RXD"
+        }
+      ],
+      "peers": [
+        {
+          "pin": [
+            "U1",
+            "3"
+          ],
+          "net": "RXD",
+          "before": [
+            "H1",
+            "4"
+          ],
+          "after": [
+            "H1",
+            "5"
+          ]
+        },
+        {
+          "pin": [
+            "U1",
+            "2"
+          ],
+          "net": "TXD",
+          "before": [
+            "H1",
+            "5"
+          ],
+          "after": [
+            "H1",
+            "4"
+          ]
+        }
+      ],
+      "renamed": 0,
+      "open": 9,
+      "changes": 4,
+      "fix": null,
+      "state": "review"
+    }
+  ]
+}

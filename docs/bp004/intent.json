@@ -1,0 +1,5 @@
+{
+  "request": "把串口的 TXD 改叫 BP_TX，原来的接法别动。",
+  "mode": "rename",
+  "names": [["TXD", "BP_TX"]]
+}

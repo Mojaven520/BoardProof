@@ -1,0 +1,322 @@
+{
+  "generatedBy": "BoardProof BP-003",
+  "summary": {
+    "verifiedSourceFiles": 23,
+    "originals": 5,
+    "pcbPassed": 2,
+    "controls": 10,
+    "falseConnectionAlerts": 0,
+    "injected": 20,
+    "detected": 20,
+    "totalPairChanges": 60,
+    "witnesses": 40
+  },
+  "note": "仅记录公开样本的只读核对结果和两条选定网络。用途、性能和实物正确性未验证。",
+  "samples": [
+    {
+      "id": "mini",
+      "title": "CH340 串口小板",
+      "repository": "gjjjjjjjjjy/easyboard",
+      "commit": "87c1af1480586c19d7d86e13b8f33b31274b80f9",
+      "sourcePath": "examples/ch340-3v3-mini/eda-project/ch340-3v3-mini.eprj3",
+      "sourceSHA256": "9f09975c4ab3a2238e1955317eb3265a2dd38729a0553f793e5d0192218cd506",
+      "editor": "4.1.128.eafc08c8",
+      "parts": 10,
+      "pcbObjects": 10,
+      "tracks": 114,
+      "matchedPins": 45,
+      "totalPins": 54,
+      "openPins": 9,
+      "renamedGroups": 0,
+      "renamedPins": 0,
+      "connectionChanges": 0,
+      "unresolvedPins": 0,
+      "errors": 0,
+      "schematicWarnings": 1,
+      "drc": "passed",
+      "drcRules": [],
+      "state": "review",
+      "scope": "partial",
+      "fix": null,
+      "prior": {
+        "differences": 9
+      },
+      "why": "9 个引脚在三处都没有网名，需按用途判断能否留空。",
+      "nets": [
+        [
+          "TXD",
+          [
+            [
+              "H1",
+              "4"
+            ],
+            [
+              "U1",
+              "2"
+            ]
+          ]
+        ],
+        [
+          "RXD",
+          [
+            [
+              "H1",
+              "5"
+            ],
+            [
+              "U1",
+              "3"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "stm",
+      "title": "STM32 平衡车主板",
+      "repository": "jzwsbdem/Balance-Car",
+      "commit": "d7c75b3529aa577cd0a5046ff4a2e8d595e59f91",
+      "sourcePath": "PCB/STM32F407ZGT6/STM32F407ZGT6.eprj3",
+      "sourceSHA256": "1153d4b3bcc5fbced35ab697c795dec2d5921eb8f996761b7f8dad91356452c2",
+      "editor": "4.1.128.eafc08c8",
+      "parts": 80,
+      "pcbObjects": 80,
+      "tracks": 1570,
+      "matchedPins": 469,
+      "totalPins": 511,
+      "openPins": 18,
+      "renamedGroups": 9,
+      "renamedPins": 20,
+      "connectionChanges": 0,
+      "unresolvedPins": 4,
+      "errors": 21,
+      "schematicWarnings": 4,
+      "drc": "failed",
+      "drcRules": [
+        [
+          "Import Changes",
+          "Netlist Error"
+        ]
+      ],
+      "state": "review",
+      "scope": "partial",
+      "fix": null,
+      "prior": {
+        "differences": 42
+      },
+      "why": "9 组改名涉及 20 个引脚，另有 H4 至 H7 的资料待确认。",
+      "nets": [
+        [
+          "SWDIO",
+          [
+            [
+              "CN1",
+              "2"
+            ],
+            [
+              "U3",
+              "105"
+            ]
+          ]
+        ],
+        [
+          "SWCLK",
+          [
+            [
+              "CN1",
+              "3"
+            ],
+            [
+              "U3",
+              "109"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "link",
+      "title": "TI-Link 转接板",
+      "repository": "zyf722/ti-link",
+      "commit": "fcf133a206cedfd934aceab2d856acacb7e1d9a2",
+      "sourcePath": "hardware/easyeda/TILink/TILink.eprj3",
+      "sourceSHA256": "7b768eebb8dfb763532bcbe787ca8a14e5398d5a62ff9d4e7cc94430fdfc0263",
+      "editor": "4.1.128.eafc08c8",
+      "parts": 25,
+      "pcbObjects": 25,
+      "tracks": 190,
+      "matchedPins": 72,
+      "totalPins": 79,
+      "openPins": 7,
+      "renamedGroups": 0,
+      "renamedPins": 0,
+      "connectionChanges": 0,
+      "unresolvedPins": 0,
+      "errors": 1,
+      "schematicWarnings": 1,
+      "drc": "passed",
+      "drcRules": [],
+      "state": "review",
+      "scope": "partial",
+      "fix": null,
+      "prior": {
+        "differences": 7
+      },
+      "why": "J2.A 有两个同号焊盘，需对照封装确认是否共用脚号。",
+      "nets": [
+        [
+          "TIP_SENSOR_C",
+          [
+            [
+              "D1",
+              "1"
+            ],
+            [
+              "Q2",
+              "3"
+            ]
+          ]
+        ],
+        [
+          "TIP_SENSE",
+          [
+            [
+              "D1",
+              "2"
+            ],
+            [
+              "U1",
+              "10"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "weather",
+      "title": "ESP32 天气站",
+      "repository": "FlipFlopszzz/esp32-weather-station",
+      "commit": "8b122f9518d173171b0f599e234f325c8a0abcff",
+      "sourcePath": "esp32-weather-station/esp32-weather-station.eprj3",
+      "sourceSHA256": "41eda8e19d250bd12e450600b32446cff3f461bb92b842e3f8f26d37711293a3",
+      "editor": "4.1.128.eafc08c8",
+      "parts": 35,
+      "pcbObjects": 35,
+      "tracks": 331,
+      "matchedPins": 126,
+      "totalPins": 153,
+      "openPins": 27,
+      "renamedGroups": 0,
+      "renamedPins": 0,
+      "connectionChanges": 0,
+      "unresolvedPins": 0,
+      "errors": 1,
+      "schematicWarnings": 2,
+      "drc": "failed",
+      "drcRules": [
+        [
+          "Import Changes",
+          "Netlist Error"
+        ]
+      ],
+      "state": "review",
+      "scope": "partial",
+      "fix": null,
+      "prior": {
+        "stopped": "空拼板含画布配置"
+      },
+      "why": "U1.39 对应 9 个同号焊盘，需核对封装与同步差异。",
+      "nets": [
+        [
+          "LED_P",
+          [
+            [
+              "CHG",
+              "2"
+            ],
+            [
+              "R8",
+              "2"
+            ]
+          ]
+        ],
+        [
+          "IO32",
+          [
+            [
+              "P1",
+              "1"
+            ],
+            [
+              "U1",
+              "8"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "badge",
+      "title": "四层徽章板",
+      "repository": "easyeda/using-easyeda-cli-to-design-pcb-with-ai",
+      "commit": "84560a02a06ae3804fc7fb548f816f890463e947",
+      "sourcePath": "board/rev3-4layer/prompt-badge-4layer.eprj3",
+      "sourceSHA256": "f993f14916759a3c17a773099b8d888bab2fadac5d316e94eb16fa80c61ae429",
+      "editor": "4.1.128.eafc08c8",
+      "parts": 294,
+      "pcbObjects": 295,
+      "tracks": 2475,
+      "matchedPins": 693,
+      "totalPins": 717,
+      "openPins": 24,
+      "renamedGroups": 0,
+      "renamedPins": 0,
+      "connectionChanges": 0,
+      "unresolvedPins": 0,
+      "errors": 7,
+      "schematicWarnings": 2,
+      "drc": "failed",
+      "drcRules": [
+        [
+          "Import Changes",
+          "Netlist Error"
+        ]
+      ],
+      "state": "review",
+      "scope": "partial",
+      "fix": null,
+      "prior": {
+        "stopped": "原理图超过 150 个器件"
+      },
+      "why": "U6 没有返回焊盘。先核对对象类型，不能直接断定漏焊。",
+      "nets": [
+        [
+          "CC1",
+          [
+            [
+              "J1",
+              "A5"
+            ],
+            [
+              "R1",
+              "1"
+            ]
+          ]
+        ],
+        [
+          "CC2",
+          [
+            [
+              "J1",
+              "B5"
+            ],
+            [
+              "R2",
+              "1"
+            ]
+          ]
+        ]
+      ]
+    }
+  ]
+}

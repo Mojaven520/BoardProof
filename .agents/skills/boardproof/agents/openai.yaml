@@ -1,4 +1,4 @@
 interface:
-  display_name: "BoardProof 指示灯板助手"
-  short_description: "生成嘉立创 EDA 指示灯板，保留原走线改版并复核 LED 方向"
-  default_prompt: "使用 $boardproof 生成一块 5 V 单灯板，增加第二路红灯并验证原走线和灯的极性。"
+  display_name: "BoardProof 电路体检"
+  short_description: "按用户要求核对两版接线，找出额外改动，解释嘉立创的同步提示"
+  default_prompt: "用 $boardproof 按我的原话核对嘉立创工程，说明改动是否超出要求、先查哪一脚。不要自动同步。"

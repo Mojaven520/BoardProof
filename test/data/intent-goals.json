@@ -1,0 +1,34 @@
+{
+  "name": {
+    "request": "把串口的 TXD 改叫 BP_TX，原来的接法别动。",
+    "mode": "rename",
+    "names": [
+      [
+        "TXD",
+        "BP_TX"
+      ]
+    ]
+  },
+  "keep": {
+    "request": "只整理信号网名，排针顺序和所有接线都保持原样。",
+    "mode": "rename"
+  },
+  "swap": {
+    "request": "我要适配新线束，只对调 H1 的 4 脚和 5 脚，先别动 PCB。",
+    "mode": "swap",
+    "pins": [
+      [
+        "H1",
+        "4"
+      ],
+      [
+        "H1",
+        "5"
+      ]
+    ]
+  },
+  "unsure": {
+    "request": "帮我把串口这边整理一下。",
+    "mode": "ask"
+  }
+}

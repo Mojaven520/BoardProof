@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BoardProof · 打样前体检</title>
+<style>
+*{box-sizing:border-box}body{margin:4vh auto;width:min(1040px,93%);background:#f2f5f6;color:#162d38;font:16px/1.65 "Microsoft YaHei",sans-serif}
+header,nav,.line{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}header{font:700 21px Arial;color:#00695b}small,footer{font:14px/1.7 "Microsoft YaHei";color:#526875}
+h1{font-size:clamp(25px,4vw,38px);margin:25px 0 4px}p{margin:6px 0 15px}button,select{border:1px solid #c7d5db;border-radius:8px;background:white;padding:9px 13px;font:inherit;color:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#12675d;color:white;border-color:#12675d}button:hover{border-color:#0a9285}nav{justify-content:start;margin:22px 0 14px}main{display:grid;grid-template-columns:1.2fr 1fr;gap:15px}section,details{background:white;padding:22px;border-radius:15px;border:1px solid #dae3e5}
+h2{font-size:20px;margin:0 0 12px}.line{border-top:1px solid #e4ebee;padding:10px 0}strong{color:#087461}.bad{color:#ae3525}
+.board{background:#102934;color:white;padding:20px 12px;border-radius:12px;margin:16px 0}.branch{display:flex;align-items:center;justify-content:center;font:14px monospace;margin:19px 0}.branch i{height:2px;background:#84a7b4;flex:1;max-width:52px}.branch button{padding:8px;background:#214554;color:white;border-color:#60909a;font:inherit}.branch button:focus,.branch button:hover{outline:2px solid #fbd46c}.dot{display:inline-block;width:12px;height:12px;background:#62757b;border-radius:50%;margin-right:7px}.on{background:#ff644e;box-shadow:0 0 15px #ff5339}
+#explain,#fix{padding:14px;border-radius:9px;background:#eff6f5;margin-top:14px}#fix.warn{background:#fff1e8}details,footer{margin-top:14px}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}label{cursor:pointer}input{accent-color:#12675d}
+@media(max-width:760px){main{grid-template-columns:1fr}section{padding:15px}button,select{font-size:14px}}
+</style>
+<header>BoardProof <small>打样前体检　/　5 V 双灯板　·　离线实验</small></header>
+<h1>检查报错为零，两颗灯就一定能亮吗？</h1>
+<p>先勾选模拟通电，再切换到样板 B。看看第二颗灯发生了什么。</p>
+<nav><button>样板 A · 原设计</button><button>样板 B · 交换引脚</button><button>样板 C · 更换电阻</button></nav>
+<main><section><div class="line" style="border:0;padding:0"><h2>电流怎么走</h2><label><input id="power" type="checkbox"> 模拟通电</label></div>
+<small>按原理图绘制的简图，点击电阻或灯查看作用。</small>
+<div class="board" id="board"></div>
+<div id="amps"></div><div id="explain"></div>
+</section><section aria-live="polite">
+<label>我的设计要求　<select id="goal"><option>两路都用 1 kΩ</option><option>第二路用 5.1 kΩ 降低电流</option></select></label>
+<h2 id="verdict" style="margin-top:18px"></h2>
+<div id="checks"></div><div id="fix"></div></section></main>
+<details><summary>展开核对 · 嘉立创工程回读数据与计算依据</summary>
+<pre id="evidence"></pre>按 5 V 供电、LED 正向压降假设为 2 V 估算，电流约为 (5 − 2) ÷ 电阻值。红点仅表示预计正向导通，不能推算实际亮度。接反时没有模拟反向击穿，不能据此给实板通电。样板 B 来自故障原理图副本，没有对应的 PCB 检查数据。</details>
+<footer>数据来自 BoardProof 的 demo.json 与 wrong.json。页面切换已有工程记录，改变设计要求只会重新判定，不写回工程。未检查器件额定值、实物装配和实际亮度。</footer>
+<script>
+const data=/*DATA*/,el=id=>document.getElementById(id),tabs=[...document.querySelectorAll('nav button')]
+let sample=0,focus='D2'
+function render(){
+ const {sch,pcb,checks}=data[sample],goal=el('goal').selectedIndex,issues=checks[goal]
+ const pin=ref=>sch.pins.find(r=>r[0]===ref),reverse=pin('D2')[2]==='GND',r=pin('R2')[1]==='C23186'?5.1:1,power=el('power').checked
+ const wrong=issues.some(i=>i.code==='PART_NUMBER')
+ tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===sample))
+ el('board').innerHTML=[1,2].map(n=>{
+ const rev=n===2&&reverse
+ return '<div class="branch">5 V<i></i><button data-ref="R'+n+'">R'+n+' · '+(n===1?1:r)+' kΩ</button><i></i><button data-ref="D'+n+'"><span class="dot '+(power&&!rev?'on':'')+'"></span>D'+n+(rev?' ←':' →')+'</button><i></i>GND</div>'
+ }).join('')
+ el('amps').textContent=power?'估算电流　第一路 3.00 mA　第二路 '+(reverse?'接反，停止估算':(3/r).toFixed(2)+' mA'):'模拟电源已关闭。体检仍可检查接线和选料。'
+ explain()
+ el('verdict').textContent=issues.length?'先别打样 · '+[reverse?'D2 接反':'',wrong?'R2 不符':''].filter(Boolean).join('、'):'已检查项通过 · 实物待测'
+ el('verdict').className=issues.length?'bad':''
+ el('checks').innerHTML=[['原理图规则报错',sch.errors.length+' 项'],['PCB 规则与布线',pcb?pcb.drc+' · 未布线 '+pcb.unrouted:'无对应数据'],['D2 阳极位置',reverse?'接到了地':'接在 R2 后',reverse],['R2 实际选料',r+' kΩ'+(wrong?' · 与目标不符':' · 符合'),wrong],['实板通电和亮度','未验证']].map(([a,b,c])=>'<div class="line">'+a+'<strong class="'+(c?'bad':b.includes('未验证')||b.includes('无对应')?'muted':'')+'">'+b+'</strong></div>').join('')
+ el('fix').className=issues.length?'warn':''
+ el('fix').textContent=(reverse?'D2 两脚都连了线，规则检查没报错，但方向反了。应把 1 脚接 LED_B、2 脚接地，更新 PCB 后复查。 ':'')+(wrong?'若保持目标，请将 R2 换为 '+(goal?'5.1':'1')+' kΩ。若本来就想改变电流，请先确认设计要求。':'')+(!issues.length?'引脚和料号符合当前目标。打样前还需核对供电方向、封装极性和器件规格。':'')
+ el('evidence').textContent='原理图  位号 / 料号 / 1 脚 / 2 脚\n'+sch.pins.map(a=>a.join('  ')).join('\n')+'\nPCB 回读\n'+(pcb?pcb.pins.map(a=>a.join('  ')).join('\n'):'未提供')+'\n差异记录\n'+JSON.stringify(issues,null,2)
+}
+function explain(){
+ const a=data[sample].sch.pins.find(v=>v[0]===focus)
+ el('explain').textContent=focus+'　'+(focus[0]==='R'?'这是限流电阻，像一道限流阀。其他条件相同时，阻值越大，电流越小。去掉它并用导线短接可能损坏灯。':'这是发光二极管。此料号的 1 脚是阳极，应朝向电阻，2 脚是阴极，应接地。')+' 当前 1 脚接 '+a[2]+'，2 脚接 '+a[3]+'。'
+}
+tabs.forEach((b,i)=>b.onclick=()=>{sample=i;focus=i===2?'R2':'D2';render()})
+el('board').onclick=e=>{let b=e.target.closest('button');if(b){focus=b.dataset.ref;explain()}}
+el('goal').onchange=el('power').onchange=render
+render()
+</script><style>.muted{color:#667784}</style></html>
